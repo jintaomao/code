@@ -1,5 +1,5 @@
 #参数默认值的设置，变量函数的命名，len函数用一个变量去改变
-def calculate_josephusring_survivor(total_persons , interval , start_index=0 , direction="CLOCKWISE"):
+def calculate_josephusring_survivor_list(total_persons , interval , start_index=0 , direction="CLOCKWISE"):
 
     """输入验证"""
     if total_persons <= 0:
@@ -42,7 +42,7 @@ def calculate_josephusring_survivor(total_persons , interval , start_index=0 , d
 #这个文件的运行入口
 if __name__ == "__main__":
     """"验证程序的正确性"""
-    up_test1 = calculate_josephusring_survivor(5, 2, 2,"CLOCKWISE")
+    up_test1 = calculate_josephusring_survivor_list(5, 2, 2,"CLOCKWISE")
     if up_test1==[3,0,2,1,4]:
        print("递增报数验证正确")
        up_test1 = 1
@@ -50,7 +50,7 @@ if __name__ == "__main__":
        print("递增报数验证错误")   
        up_test1 = 0
 
-    down_test2 = calculate_josephusring_survivor(5, 2, 2,"ANTI_CLOCKWISE")
+    down_test2 = calculate_josephusring_survivor_list(5, 2, 2,"ANTI_CLOCKWISE")
     if down_test2==[1,4,2,3,0]:
        print("递减报数验证正确")
        down_test2 = 1  
@@ -60,7 +60,16 @@ if __name__ == "__main__":
 
     """程序正确才运行所设置的参数"""
     if up_test1==1 and down_test2==1:
-       print("递增报数")
-       up_set = calculate_josephusring_survivor(10, 2, 2,"CLOCKWISE")
-       print("递减报数")
-       down_set = calculate_josephusring_survivor(10, 2, 2,"ANTI_CLOCKWISE")
+       
+      try:
+        total_persons = int(input("总人数 total_persons: "))
+        start_index= int(input(f"起始位置 start_index: "))
+        interval = int(input("报数 interval: "))
+        directions = input("derictions (CLOCKWISE/ANTI_CLOCKWISE): ").strip().upper()
+            
+        result = calculate_josephusring_survivor_list(total_persons,interval,start_index, directions)
+        print(f"出列顺序: {result}")
+        
+      except ValueError:
+        print("请输入有效的数字!")
+
