@@ -1,3 +1,6 @@
+import time
+from collections import deque
+
 #参数默认值的设置，变量函数的命名，len函数用一个变量去改变
 def calculate_josephusring_survivor_list(total_persons , interval , start_index=0 , direction="CLOCKWISE"):
 
@@ -39,6 +42,38 @@ def calculate_josephusring_survivor_list(total_persons , interval , start_index=
     print(f"最后幸存者: {kick_order_list[-1]}号")
     return kick_order_list
 
+
+
+def calculate_josephusring_survivor_queue(total_persons , interval , start_index=0 , direction="CLOCKWISE"):
+
+    # 创建队列并初始化所有人
+    total_persons_name = deque(range(total_persons))
+    kick_order_list = []
+    
+    if(direction=="ANTI_CLOCKWISE"):
+       total_persons_name.reverse()
+       start_index = total_persons-start_index-1
+
+    # 如果起始位置不是 1，调整队列顺序
+    if start_index > 0:
+        # 将前面的人移到队列末尾
+        total_persons_name.rotate(-start_index)
+    
+    # 模拟约瑟夫环过程
+    while len(total_persons_name) > 0:
+        # 报数 interval-1 次，将前面的人移到队列末尾
+        total_persons_name.rotate(-(interval - 1))
+        
+        # 第 interval 个人出列
+        kick_order_list.append(total_persons_name.popleft())
+
+    return kick_order_list
+
+
+
+
+
+
 #这个文件的运行入口
 if __name__ == "__main__":
     """"验证程序的正确性"""
@@ -63,12 +98,15 @@ if __name__ == "__main__":
        
       try:
         total_persons = int(input("总人数 total_persons: "))
-        start_index= int(input(f"起始位置 start_index: "))
         interval = int(input("报数 interval: "))
-        directions = input("derictions (CLOCKWISE/ANTI_CLOCKWISE): ").strip().upper()
+        start_index= int(input(f"起始位置 start_index: "))
+        direction = input("derictions (CLOCKWISE/ANTI_CLOCKWISE): ").strip().upper()
             
-        result = calculate_josephusring_survivor_list(total_persons,interval,start_index, directions)
-        print(f"出列顺序: {result}")
+        kick_order_list1 = calculate_josephusring_survivor_list(total_persons,interval,start_index, direction)
+        kick_order_list2 = calculate_josephusring_survivor_queue(total_persons,interval,start_index, direction)
+
+        print(f"出列顺序: {kick_order_list1}")
+        print(f"出列顺序: {kick_order_list2}")
         
       except ValueError:
         print("请输入有效的数字!")
