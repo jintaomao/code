@@ -102,12 +102,21 @@ if __name__ == "__main__":
         start_index= int(input(f"起始位置 start_index: "))
         direction = input("derictions (CLOCKWISE/ANTI_CLOCKWISE): ").strip().upper()
             
+        "测试列表的时间"
+        start_time = time.time()
         kick_order_list1 = calculate_josephusring_survivor_list(total_persons,interval,start_index, direction)
-        kick_order_list2 = calculate_josephusring_survivor_queue(total_persons,interval,start_index, direction)
+        list_time = time.time() - start_time
+        print(f"列表法用时: {list_time:.6f} 秒")
+
+        "测试队列的时间"
+        start_time = time.time()
+        kick_order_queue2 = calculate_josephusring_survivor_queue(total_persons,interval,start_index, direction)
+        queue_time = time.time() - start_time
+        print(f"队列法用时: {queue_time:.6f} 秒")
 
         print(f"出列顺序: {kick_order_list1}")
-        print(f"出列顺序: {kick_order_list2}")
-        
+        print(f"出列顺序: {kick_order_queue2}")
+      
       except ValueError:
         print("请输入有效的数字!")
 
